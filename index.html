@@ -39,8 +39,8 @@ p.lead{color:#444;max-width:640px;margin:0 auto}
 .ev{position:relative;width:50%;padding:20px 56px;transition:opacity .5s;opacity:.35}
 .ev.on{opacity:1}
 .timeline{padding:20px 0 90px}
-#car{position:absolute;left:50%;top:0;width:96px;margin-left:-48px;z-index:2;will-change:transform}
-#car img{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))}
+#car{position:absolute;left:50%;top:0;width:84px;margin-left:-42px;z-index:2;will-change:transform}
+#car svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 6px 8px rgba(90,60,10,.35));transition:transform .2s linear}
 .ev:nth-child(odd){text-align:right}
 .ev:nth-child(even){margin-left:50%;text-align:left}
 .ev:after{content:"";position:absolute;top:30px;width:12px;height:12px;border-radius:50%;background:var(--accent)}
@@ -93,7 +93,7 @@ footer{padding:60px 16px;text-align:center;font-style:italic;font-size:28px}
   .gallery{grid-template-columns:1fr 1fr}.gallery div:nth-child(3){grid-column:span 2;aspect-ratio:4/3}
   .places{grid-template-columns:1fr}
   .timeline:before{left:28px}.ev,.ev:nth-child(even){width:100%;margin-left:0;text-align:left;padding-left:76px}
-  #car{left:30px;width:60px;margin-left:-30px}
+  #car{left:30px;width:58px;margin-left:-29px}
   .ev:nth-child(odd):after,.ev:nth-child(even):after{left:22px!important}
   .ev:nth-child(odd){text-align:left}.ev:nth-child(odd):after,.ev:nth-child(even):after{left:6px;right:auto}
 }
@@ -202,7 +202,24 @@ CONFIG.events.forEach(e=>{
   const a=d.querySelector('a');a.textContent=e.p;a.href=e.map;tl.appendChild(d);
 });
 const car=document.createElement('div');car.id='car';
-car.innerHTML='<img src="car.png" alt="">';
+const ringSvg=`<svg viewBox="0 0 120 84" aria-hidden="true">
+<defs>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".25" stop-color="#e8c25a"/><stop offset=".5" stop-color="#b8862b"/><stop offset=".75" stop-color="#f2d47a"/><stop offset="1" stop-color="#8f6218"/></linearGradient>
+<linearGradient id="gold2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6c4"/><stop offset=".3" stop-color="#dcb24a"/><stop offset=".6" stop-color="#a8761f"/><stop offset="1" stop-color="#f0cf6e"/></linearGradient>
+<clipPath id="lock"><rect x="48" y="50" width="26" height="34"/></clipPath>
+</defs>
+<g fill="none">
+<ellipse cx="46" cy="44" rx="30" ry="28" stroke="url(#gold)" stroke-width="8"/>
+<ellipse cx="46" cy="44" rx="30" ry="28" stroke="#fff8d8" stroke-width="1.2" opacity=".55" transform="translate(-1.5 -1.5)"/>
+<ellipse cx="76" cy="40" rx="30" ry="28" stroke="url(#gold2)" stroke-width="8"/>
+<ellipse cx="76" cy="40" rx="30" ry="28" stroke="#fff8d8" stroke-width="1.2" opacity=".55" transform="translate(-1.5 -1.5)"/>
+<g clip-path="url(#lock)">
+<ellipse cx="46" cy="44" rx="30" ry="28" stroke="url(#gold)" stroke-width="8"/>
+<ellipse cx="46" cy="44" rx="30" ry="28" stroke="#fff8d8" stroke-width="1.2" opacity=".55" transform="translate(-1.5 -1.5)"/>
+</g>
+<path d="M62 6 l2.5 5 5 2.5 -5 2.5 -2.5 5 -2.5 -5 -5 -2.5 5 -2.5z" fill="#fffbe6" opacity=".9"/>
+</g></svg>`;
+car.innerHTML=ringSvg;
 tl.appendChild(car);
 const evs=[...tl.querySelectorAll('.ev')];
 function drive(){
@@ -210,9 +227,9 @@ function drive(){
   const p=Math.min(1,Math.max(0,(vh*0.55-r.top)/r.height));
   const y=p*(tl.offsetHeight-car.offsetHeight);
   car.style.transform=`translateY(${y}px)`;
+  car.firstElementChild.style.transform=`rotate(${Math.sin(y/60)*10}deg)`;
   evs.forEach(ev=>ev.classList.toggle('on',ev.offsetTop+30<=y+car.offsetHeight/2+10));
 }
-car.querySelector('img').onload=drive;
 const gate=document.getElementById('gate'),gv=document.getElementById('gv');
 let gateDone=false;
 const stage=document.getElementById('stage'),page=document.getElementById('page');
