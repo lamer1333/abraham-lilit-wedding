@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Աբրահամ և Լիլիթ</title>
+<meta name="claude:search" content="Wedding invitation page in Armenian with a full-screen couple photo, countdown, day schedule, photo gallery, venue addresses with map links and an RSVP form that opens a prefilled WhatsApp message. Elegant light design with serif Armenian type and a red heart accent.">
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Armenian:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1efec;--ink:#222;--muted:#777;--accent:#a8151b;--line:#bbb}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'Noto Serif Armenian',serif;line-height:1.6}
+section{padding:80px 16px;text-align:center;max-width:960px;margin:0 auto}
+.reveal{opacity:0;transform:translateY(30px);transition:1s ease}
+.reveal.on{opacity:1;transform:none}
+
+.hero{height:100vh;min-height:560px;position:relative;display:flex;align-items:flex-end;justify-content:center;
+  background:#b9a99a center/cover no-repeat;background-image:url(hero.jpg);background-position:center 62%;max-width:none;padding:0}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(0,0,0,.55))}
+.names{position:relative;z-index:1;color:#fff;padding-bottom:3vh;font-weight:300;font-style:italic}
+.names h1{font-size:clamp(40px,8vw,72px);font-weight:300;letter-spacing:1px}
+.names .heart{width:90px;height:40px;margin:4px auto}
+.names .date{margin-top:16px;letter-spacing:4px;font-size:15px}
+
+.count{display:flex;justify-content:center;gap:clamp(12px,4vw,48px)}
+.count div{min-width:60px}
+.count b{display:block;font-size:clamp(36px,8vw,64px);font-weight:300}
+.count span{font-size:14px;color:var(--muted)}
+
+.ghost{position:relative}
+.ghost:before{content:attr(data-ghost);position:absolute;left:0;right:0;top:-0.6em;font-size:clamp(40px,9vw,80px);
+  color:rgba(0,0,0,.05);font-style:italic;white-space:nowrap;overflow:hidden}
+h2{font-weight:400;font-style:italic;font-size:clamp(24px,4vw,32px);margin-bottom:20px;position:relative}
+p.lead{color:#444;max-width:640px;margin:0 auto}
+
+.timeline{position:relative;max-width:520px;margin:40px auto 0}
+.timeline:before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2px dashed var(--line)}
+.ev{position:relative;width:50%;padding:20px 56px;transition:opacity .5s;opacity:.35}
+.ev.on{opacity:1}
+.timeline{padding:20px 0 90px}
+#car{position:absolute;left:50%;top:0;width:96px;margin-left:-48px;z-index:2;will-change:transform}
+#car img{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))}
+.ev:nth-child(odd){text-align:right}
+.ev:nth-child(even){margin-left:50%;text-align:left}
+.ev:after{content:"";position:absolute;top:30px;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+.ev:nth-child(odd):after{right:-6px}.ev:nth-child(even):after{left:-6px}
+.ev .t{font-size:26px}.ev .n{font-weight:600}.ev a{color:var(--muted);font-size:14px}
+
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:none;padding:0 12px}
+.gallery div{aspect-ratio:3/4;background:#cfc4b8 center/cover}
+
+.places{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:30px}
+.places .img{aspect-ratio:4/3;background:#d6d0c8 center/cover;margin-bottom:12px}
+.places a{color:var(--ink)}
+
+form{max-width:420px;margin:30px auto 0;text-align:left;display:grid;gap:14px}
+input[type=text],input[type=number]{width:100%;padding:12px;border:1px solid var(--line);background:#fff;font:inherit}
+button{padding:14px;background:var(--ink);color:#fff;border:0;font:inherit;cursor:pointer;letter-spacing:1px}
+body.locked{overflow:hidden;height:100vh}
+#gate{position:fixed;inset:0;z-index:50;cursor:pointer;outline:none;overflow:hidden;background:#a9a492;transition:opacity 1.2s ease}
+#stage{position:absolute;inset:0;transform-origin:0 0;transition:transform 2s cubic-bezier(.65,0,.35,1)}
+#gate video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media (min-aspect-ratio:3/4){#gate video{object-fit:contain}}
+#page{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  color:#9c7a44;opacity:0;transition:opacity 1.6s ease;
+  background:linear-gradient(160deg,rgba(250,247,239,.82),rgba(244,239,228,.78) 60%,rgba(238,232,219,.8));box-shadow:inset 0 0 1.2em rgba(150,130,100,.12)}
+#page .p1{font-size:.62em;letter-spacing:.18em;color:#8a7a62}
+#page .pn{font-style:italic;font-weight:300;font-size:1.9em;line-height:1.15;margin:.5em 0 .1em}
+#page .pa{font-style:italic;font-size:1.1em;margin:.1em 0}
+#page .pd{font-size:.8em;letter-spacing:.35em;margin-top:1.2em;color:#7d6b50}
+#page .pl{font-size:.56em;color:#8a7a62;margin-top:.9em;line-height:1.7}
+#page .ph{width:3.5em;height:1px;background:#c2a878;margin:1.1em auto}
+#gate.write #page{opacity:1}
+#gate .gl{position:absolute;left:0;right:0;text-align:center;color:#5e5140;transition:opacity .5s;pointer-events:none;
+  text-shadow:0 1px 10px rgba(255,250,240,.55)}
+#gate .gnames{top:6vh;font-style:italic;font-weight:300;font-size:clamp(26px,6vw,40px)}
+#gate .gnames span{font-size:.7em}
+#gate .gdate{bottom:11vh;letter-spacing:4px;font-size:15px}
+#gate .hint{bottom:5vh;font-size:14px;font-style:italic;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+#gate.open .gl{opacity:0;animation:none}
+#gate.fade{opacity:0;pointer-events:none}
+#gate.gone{display:none}
+.hero{transition:transform 2.4s cubic-bezier(.2,.7,.2,1),filter 1.8s ease}
+body.locked .hero{transform:scale(1.12);filter:blur(8px) brightness(1.2)}
+.hero .names{opacity:0;transform:translateY(24px);transition:opacity 1.4s ease 1.2s,transform 1.4s cubic-bezier(.2,.7,.2,1) 1.2s}
+body:not(.locked) .hero .names{opacity:1;transform:none}
+.wa{display:block;padding:14px;background:#1f8f4e;color:#fff;text-align:center;text-decoration:none;letter-spacing:1px}
+footer{padding:60px 16px;text-align:center;font-style:italic;font-size:28px}
+
+@media(max-width:640px){
+  .gallery{grid-template-columns:1fr 1fr}.gallery div:nth-child(3){grid-column:span 2;aspect-ratio:4/3}
+  .places{grid-template-columns:1fr}
+  .timeline:before{left:28px}.ev,.ev:nth-child(even){width:100%;margin-left:0;text-align:left;padding-left:76px}
+  #car{left:30px;width:60px;margin-left:-30px}
+  .ev:nth-child(odd):after,.ev:nth-child(even):after{left:22px!important}
+  .ev:nth-child(odd){text-align:left}.ev:nth-child(odd):after,.ev:nth-child(even):after{left:6px;right:auto}
+}
+</style>
+</head>
+<body class="locked">
+<div id="gate" role="button" tabindex="0" aria-label="Բացել հրավիրատոմսը">
+  <div id="stage">
+    <video id="gv" src="gate.mp4" poster="gate.jpg" muted playsinline preload="auto"></video>
+    <div id="page">
+      <div class="p1">ՍԻՐՈՎ ՀՐԱՎԻՐՈՒՄ ԵՆՔ</div>
+      <div class="pn">Աբրահամ</div>
+      <div class="pa">&amp;</div>
+      <div class="pn" style="margin-top:.1em">Լիլիթ</div>
+      <div class="ph"></div>
+      <div class="pd">12 · 12 · 2026</div>
+      <div class="pl">Խոր Վիրապ · 14:00<br>Mkrtchyan's Hall · 17:30</div>
+    </div>
+  </div>
+  <div class="gl gnames">Աբրահամ <span>&amp;</span> Լիլիթ</div>
+  <div class="gl gdate">12 · 12 · 2026</div>
+  <div class="gl hint">Հպեք՝ բացելու համար</div>
+</div>
+</div>
+
+<header class="hero">
+  <div class="names">
+    <h1>Աբրահամ</h1>
+    <svg class="heart" viewBox="0 0 90 40" fill="none" stroke="#fff" stroke-width="1.2"><path d="M0 30 C25 30 35 28 45 34 C30 20 38 8 45 16 C52 8 60 20 45 34 C55 28 65 30 90 30"/></svg>
+    <h1>Լիլիթ</h1>
+    <div class="date" id="heroDate"></div>
+  </div>
+</header>
+
+<section class="reveal">
+  <div class="count">
+    <div><b id="d">00</b><span>Օր</span></div>
+    <div><b id="h">00</b><span>Ժամ</span></div>
+    <div><b id="m">00</b><span>Րոպե</span></div>
+    <div><b id="s">00</b><span>Վրկ</span></div>
+  </div>
+</section>
+
+<section class="reveal ghost" data-ghost="ՍԻՐԵԼԻ ՀՅՈՒՐԵՐ">
+  <h2>Սիրելի՛ ընկերներ և հարազատներ,</h2>
+  <p class="lead">Սրտանց հրավիրում ենք տոնելու մեր կյանքի ամենագեղեցիկ և ամենակարևոր օրը։</p>
+</section>
+
+<section class="reveal ghost" data-ghost="ԾՐԱԳԻՐ">
+  <h2 id="monthTitle"></h2>
+  <div class="timeline" id="timeline"></div>
+</section>
+
+<section class="gallery reveal">
+  <div style="background-image:url(photo1.jpg)"></div>
+  <div style="background-image:url(photo2.jpg)"></div>
+  <div style="background-image:url(photo3.jpg)"></div>
+</section>
+
+<section class="reveal ghost" data-ghost="ՀԱՍՑԵՆԵՐ">
+  <h2>Հասցեներ</h2>
+  <div class="places" id="places"></div>
+</section>
+
+<section class="reveal ghost" data-ghost="ԴԵՏԱԼՆԵՐ">
+  <h2>Դետալներ</h2>
+  <p class="lead">Ձեր ներկայությունն ու ժպիտը մեզ համար լավագույն նվերն են։ Կսպասենք Ձեզ գեղեցիկ տրամադրությամբ։</p>
+</section>
+
+<section class="reveal">
+  <h2 id="rsvpTitle"></h2>
+  <form id="rsvp">
+    <input type="text" name="name" placeholder="Անուն, Ազգանուն" required>
+    <label><input type="radio" name="go" value="yes" checked> Այո, սիրով կմասնակցեմ</label>
+    <label><input type="radio" name="go" value="no"> Ոչ, ցավոք չեմ կարողանա մասնակցել</label>
+    <input type="number" name="guests" min="1" max="10" value="1" placeholder="Հյուրերի քանակ">
+    <a id="wa" class="wa" target="_blank" rel="noopener">Ուղարկել WhatsApp-ով</a>
+  </form>
+  <p style="color:var(--muted);font-size:14px;margin-top:12px">+374 77 358 258</p>
+</section>
+
+<footer>Աբրահամ &amp; Լիլիթ</footer>
+
+<script>
+// ВРЕМЕННЫЕ ДАННЫЕ — заменить на настоящие
+const CONFIG = {
+  date: '2026-12-12T14:00:00',
+  rsvpBy: 'Դեկտեմբերի 10-ը',
+  events: [
+    {t:'14:00', n:'Պսակադրություն', p:'Խոր Վիրապ', addr:'Փոքր Վեդի, Արարատի մարզ', img:'church.jpg', map:'https://www.google.com/maps/search/?api=1&query=Khor+Virap+Monastery'},
+    {t:'17:30', n:'Հարսանյաց հանդիսություն', p:"Mkrtchyan's Hall", addr:'Մասիս, Էջմիածնի փ. 2/10', img:'hall.jpg', map:'https://www.google.com/maps/search/?api=1&query=Mkrtchyan%27s+Hall+Masis'}
+  ]
+};
+const MONTHS=['Հունվար','Փետրվար','Մարտ','Ապրիլ','Մայիս','Հունիս','Հուլիս','Օգոստոս','Սեպտեմբեր','Հոկտեմբեր','Նոյեմբեր','Դեկտեմբեր'];
+const target=new Date(CONFIG.date);
+const pad=n=>String(n).padStart(2,'0');
+document.getElementById('heroDate').textContent=`${pad(target.getDate())} · ${pad(target.getMonth()+1)} · ${target.getFullYear()}`;
+document.getElementById('monthTitle').textContent=`${MONTHS[target.getMonth()]} ${target.getDate()}, ${target.getFullYear()}`;
+document.getElementById('rsvpTitle').textContent='Խնդրում ենք տեղեկացնել Ձեր մասնակցության մասին';
+
+const tl=document.getElementById('timeline'), pl=document.getElementById('places');
+CONFIG.events.forEach(e=>{
+  const d=document.createElement('div');d.className='ev';
+  d.innerHTML=`<div class="t"></div><div class="n"></div><a target="_blank"></a>`;
+  d.querySelector('.t').textContent=e.t;d.querySelector('.n').textContent=e.n;
+  const a=d.querySelector('a');a.textContent=e.p;a.href=e.map;tl.appendChild(d);
+});
+const car=document.createElement('div');car.id='car';
+car.innerHTML='<img src="car.png" alt="">';
+tl.appendChild(car);
+const evs=[...tl.querySelectorAll('.ev')];
+function drive(){
+  const r=tl.getBoundingClientRect(),vh=innerHeight;
+  const p=Math.min(1,Math.max(0,(vh*0.55-r.top)/r.height));
+  const y=p*(tl.offsetHeight-car.offsetHeight);
+  car.style.transform=`translateY(${y}px)`;
+  evs.forEach(ev=>ev.classList.toggle('on',ev.offsetTop+30<=y+car.offsetHeight/2+10));
+}
+car.querySelector('img').onload=drive;
+const gate=document.getElementById('gate'),gv=document.getElementById('gv');
+let gateDone=false;
+const stage=document.getElementById('stage'),page=document.getElementById('page');
+const VW=720,VH=1280,CARD={x:128,y:278,w:437,h:732};
+function cardRect(){
+  const W=innerWidth,H=innerHeight,cover=getComputedStyle(gv).objectFit==='cover';
+  const k=cover?Math.max(W/VW,H/VH):Math.min(W/VW,H/VH);
+  const ox=(W-VW*k)/2,oy=(H-VH*k)/2;
+  return {x:ox+CARD.x*k,y:oy+CARD.y*k,w:CARD.w*k,h:CARD.h*k};
+}
+function placePage(){
+  const r=cardRect();
+  Object.assign(page.style,{left:r.x+'px',top:r.y+'px',width:r.w+'px',height:r.h+'px',fontSize:(r.w/15)+'px'});
+}
+placePage();addEventListener('resize',placePage);
+function diveIn(){
+  if(gateDone)return;gateDone=true;
+  const r=cardRect(),W=innerWidth,H=innerHeight,k=Math.max(W/r.w,H/r.h)*1.04;
+  stage.style.transform=`translate(${W/2-(r.x+r.w/2)*k}px,${H/2-(r.y+r.h/2)*k}px) scale(${k})`;
+  setTimeout(()=>{gate.classList.add('fade');document.body.classList.remove('locked');},1700);
+  setTimeout(()=>gate.classList.add('gone'),3000);
+}
+function openGate(){
+  if(gate.classList.contains('open'))return;
+  gate.classList.add('open');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){gateDone=true;document.body.classList.remove('locked');gate.classList.add('gone');return;}
+  gv.addEventListener('timeupdate',()=>{
+    if(gv.currentTime>=6.6)gate.classList.add('write');
+    if(gv.currentTime>=9.3)diveIn();
+  });
+  gv.addEventListener('ended',()=>{gate.classList.add('write');setTimeout(diveIn,300);});
+  const pr=gv.play();if(pr)pr.catch(()=>{gate.classList.add('write');setTimeout(diveIn,1200);});
+}
+const heroEl=document.querySelector('.hero'),heroNames=heroEl.querySelector('.names');
+addEventListener('scroll',()=>{
+  const y=scrollY,h=innerHeight;if(y>h)return;
+  heroEl.style.backgroundPositionY=`calc(62% + ${y*0.45}px)`;
+  heroNames.style.translate=`0 ${-y*0.25}px`;heroNames.style.opacity=String(1-y/(h*0.7));
+},{passive:true});
+gate.addEventListener('click',openGate);
+gate.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGate();}});
+addEventListener('scroll',drive,{passive:true});addEventListener('resize',drive);drive();
+CONFIG.events.forEach(e=>{
+  const d=document.createElement('div');
+  d.innerHTML=`<div class="img"></div><div class="n"></div><div class="addr" style="color:var(--muted);font-size:14px"></div><a target="_blank">Քարտեզ</a>`;
+  d.querySelector('.n').textContent=e.p;d.querySelector('.addr').textContent=e.addr||'';
+  if(e.img)d.querySelector('.img').style.backgroundImage=`url(${e.img})`;d.querySelector('a').href=e.map;pl.appendChild(d);
+});
+
+function tick(){
+  let s=Math.max(0,(target-new Date())/1000|0);
+  d.textContent=pad(s/86400|0);h.textContent=pad(s%86400/3600|0);m.textContent=pad(s%3600/60|0);document.getElementById('s').textContent=pad(s%60);
+}
+tick();setInterval(tick,1000);
+
+const io=new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting&&x.target.classList.add('on')),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+const form=document.getElementById('rsvp'),wa=document.getElementById('wa');
+function waLink(){
+  const fd=new FormData(form),name=String(fd.get('name')||'').trim(),yes=fd.get('go')==='yes';
+  const msg=yes
+    ?`Բարև Աբրահամ և Լիլիթ։ ${name} — սիրով կմասնակցեմ ձեր հարսանիքին։ Հյուրերի քանակ՝ ${fd.get('guests')||1}։`
+    :`Բարև Աբրահամ և Լիլիթ։ ${name} — ցավոք չեմ կարողանա մասնակցել։ Շնորհավորում եմ ♥`;
+  wa.href='https://wa.me/37477358258?text='+encodeURIComponent(msg);
+}
+form.addEventListener('input',waLink);waLink();
+form.addEventListener('submit',e=>e.preventDefault());
+wa.addEventListener('click',e=>{const n=form.querySelector('[name=name]');if(!n.value.trim()){e.preventDefault();n.reportValidity();}});
+</script>
+</body>
+</html>
